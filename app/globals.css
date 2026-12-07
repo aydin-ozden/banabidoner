@@ -1,0 +1,206 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-display);
+  --font-logo: var(--font-brand);
+  /* Temaya göre değişen yüzeyler */
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --color-fg: var(--fg);
+  --color-flame: var(--flame);
+  --color-line: var(--line);
+  /* Logodaki kırmızı */
+  --color-brand: #e3201b;
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-coal: #120d0a;
+  --color-coal-soft: #1d1611;
+  --color-ember: #ff6b1f;
+  --color-cream: #f6eee1;
+  --color-paper: #fbf7f0;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* Döner teması: köz turuncusu + lavaş kreması (aydınlık) */
+:root {
+  color-scheme: light;
+  --bg: #fbf7f0;
+  --bg-2: #f3e9d8;
+  --fg: #1a120d;
+  --flame: #d9480f;
+  --line: rgb(26 18 13 / 0.12);
+  --radius: 0.75rem;
+  --background: var(--bg);
+  --foreground: var(--fg);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.24 0.035 40);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.24 0.035 40);
+  --primary: oklch(0.6 0.2 36);
+  --primary-foreground: oklch(0.985 0.012 85);
+  --secondary: oklch(0.95 0.035 80);
+  --secondary-foreground: oklch(0.3 0.05 40);
+  --muted: oklch(0.955 0.02 80);
+  --muted-foreground: #6e5d4f;
+  --accent: oklch(0.93 0.05 75);
+  --accent-foreground: oklch(0.3 0.05 40);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: var(--line);
+  --input: oklch(0.9 0.025 75);
+  --ring: oklch(0.55 0.2 30);
+}
+
+/* Karanlık: ocak başı */
+.dark {
+  color-scheme: dark;
+  --bg: #120d0a;
+  --bg-2: #1a1410;
+  --fg: #f6eee1;
+  --flame: #ff6b1f;
+  --line: rgb(255 255 255 / 0.1);
+  --background: var(--bg);
+  --foreground: var(--fg);
+  --card: oklch(0.22 0.025 40);
+  --card-foreground: oklch(0.96 0.015 85);
+  --popover: oklch(0.22 0.025 40);
+  --popover-foreground: oklch(0.96 0.015 85);
+  --primary: oklch(0.65 0.19 35);
+  --primary-foreground: oklch(0.18 0.02 40);
+  --secondary: oklch(0.28 0.03 40);
+  --secondary-foreground: oklch(0.96 0.015 85);
+  --muted: oklch(0.28 0.03 40);
+  --muted-foreground: #b3a493;
+  --accent: oklch(0.3 0.04 45);
+  --accent-foreground: oklch(0.96 0.015 85);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: var(--line);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.65 0.19 35);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading), var(--font-sans), sans-serif;
+    font-optical-sizing: auto;
+  }
+  /* Başlıklardaki vurgu: italik yerine logodaki gibi fırça darbesi */
+  :is(h1, h2) em {
+    font-style: normal;
+    color: var(--flame);
+    background: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 200 20%27 preserveAspectRatio=%27none%27%3E%3Cpath d=%27M3 9 C40 4 120 3 197 6 L192 11 L198 15 C130 19 60 19 2 17 L8 13 Z%27 fill=%27%23ff6b1f%27 fill-opacity=%27.28%27/%3E%3C/svg%3E")
+      no-repeat 0 92% / 100% 0.34em;
+    padding-inline: 0.04em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+}
+
+
+/* -------------------------------------------------------------------------- */
+/*                                 Yardımcılar                                */
+/* -------------------------------------------------------------------------- */
+
+/* Hafif film greni: koyu bölümlerde fotoğrafik doku */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 38s linear infinite;
+}
+
+/* Tema geçişi: tuştan yayılan daire (View Transitions) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Logodaki "Düzce" fırça darbesi */
+.brand-brush {
+  background: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 200 40%27 preserveAspectRatio=%27none%27%3E%3Cpath d=%27M7 9 C50 3 130 5 196 7 L189 14 L198 20 L187 27 L195 33 C130 38 60 37 3 34 L11 28 L2 21 L10 15 Z%27 fill=%27%23e3201b%27/%3E%3C/svg%3E")
+    no-repeat center / 100% 100%;
+}
+
+/* Yorum fişleri: iki sıra, ters yönlerde; üstüne gelince durur */
+.reviews-marquee {
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.reviews-track {
+  animation: marquee 70s linear infinite;
+}
+.reviews-track[data-reverse] {
+  animation-direction: reverse;
+  animation-duration: 80s;
+}
+.reviews-track:hover,
+.reviews-track:focus-within {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reviews-track {
+    animation: none;
+    width: auto;
+    justify-content: center;
+  }
+  .reviews-track > ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-inline: 1.25rem;
+  }
+  .reviews-dup {
+    display: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track {
+    animation: none;
+  }
+}
